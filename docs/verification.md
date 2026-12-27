@@ -15,7 +15,17 @@ A separate check confirmed that a step count of zero is saved. The import now re
 
 The tests also covered the first incomplete import, recovery of a source, repeated imports and isolation between dates. The merge protects a fresh daily Body Battery maximum from older samples when neither samples nor sleep stages were refreshed.
 
-## Verification scope
+## Checking the assistant’s decisions
+
+I also reviewed the assistant’s recommendations against earlier sessions. These checks were manual.
+
+| Problem | Change | Follow-up |
+|---|---|---|
+| An earlier result was missing from a recommendation | Revisit the relevant log and set a limit for the next attempt | Compare the next session with the revised limit before changing the baseline |
+| Calibration sets made the planned workload ambiguous | Define warm-up, calibration and working sets separately | Check later logs against the working-set limit |
+| A trial exercise could be mistaken for a permanent substitution | Keep a trial distinct from an accepted program change | Review the trial and check the equipment settings on the next attempt |
+
+## Integration checks · 26 December 2026
 
 - **24 Python tests passed offline.** The regression reproduced the original loss before the change.
 - **10 of 10 MCP tools responded correctly over stdio.** This separate check used a synthetic database with external connections blocked. The file stayed byte-for-byte identical.
